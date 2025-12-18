@@ -1,0 +1,129 @@
+#include <stdio.h>
+#include <string.h>
+
+#define CURRENT_YEAR 2025
+
+// This function determines the base price of a specific car
+float BasePrice(char vehicle[]) {
+	if (strcmp(vehicle, "Volvo") == 0)
+		return 30000;
+	else if (strcmp(vehicle, "Mercedes") == 0)
+		return 45000;
+	else if (strcmp(vehicle, "BMW") == 0)
+		return 40000;
+	else if (strcmp(vehicle, "Lada") == 0)
+		return 10000;
+	else if (strcmp(vehicle, "Suzuki") == 0)
+		return 20000;
+	else if (strcmp(vehicle, "Ford") == 0)
+		return 15000;
+	else return 0;
+}
+
+// This function shows the depreciation of the car based on its brand
+float BrandDep(char vehicle[]) {
+	if (strcmp(vehicle, "Mercedes") == 0)
+		return 0.08;
+	else if (strcmp(vehicle, "BMW") == 0)
+		return 0.12;
+	else if (strcmp(vehicle, "Lada") == 0)
+		return 0.1;
+	else if (strcmp(vehicle, "Suzuki") == 0)
+		return 0.1;
+	else if (strcmp(vehicle, "Ford") == 0)
+		return 0.14;
+	else if (strcmp(vehicle, "Volvo") == 0)
+		return 0.07;
+	else return 0;
+}
+
+// This function shows the depreciation of the car based on its engine type
+float EngineDepreciation(char engine[]) {
+	if (strcmp(engine, "electric") == 0)
+		return 0.2;
+	else
+		return 0.08;
+}
+
+// This function shows the depreciation of the car based on age
+float YearDep(int year) {
+	int age = CURRENT_YEAR - year;
+
+	if (age == 0)
+		return 0.00;
+	else if (age <= 2)
+		return 0.05;
+	else if (age <= 5)
+		return 0.15;
+	else if (age <= 8)
+		return 0.20;
+	else if (age <= 11)
+		return 0.25;
+	else if (age <= 14)
+		return 0.27;
+	else if (age <= 17)
+		return 0.29;
+	else if (age <= 20)
+		return 0.31;
+	else if (age <= 21)
+		return 0.33;
+	else if (age <= 24)
+		return 0.35;
+	else return 0;
+}
+// This function checks if the introduced brand is correct
+int CheckValidCarBrand(char vehicle[]) {
+	return strcmp(vehicle, "Volvo") == 0 ||
+	       strcmp(vehicle, "Lada") == 0 ||
+	       strcmp(vehicle, "Suzuki") == 0 ||
+	       strcmp(vehicle, "Ford") == 0 ||
+	       strcmp(vehicle, "Mercedes") == 0 ||
+	       strcmp(vehicle, "BMW") == 0;
+}
+// This function checks if the introduced engine type is correct
+int CheckValidCarEngine(char engine[]) {
+	return strcmp(engine, "petrol") == 0 ||
+	       strcmp(engine, "electric") == 0;
+}
+
+int main() {
+	char vehicle[20];
+	char engine[20];
+	int year;
+	float price;
+//Here we read the vehicle brand and engine type, we read the first 19 characters and tell the user if any values are not correct by displaying an "ERROR" message
+	printf("Enter vehicle brand: ");
+	scanf("%19s", vehicle);
+
+	if (!CheckValidCarBrand(vehicle)) {
+		printf("ERROR: Invalid vehicle brand!\n");
+		return 1;
+	}
+
+	printf("Enter engine type (petrol / electric): ");
+	scanf("%19s", engine);
+
+	if (!CheckValidCarEngine(engine)) {
+		printf("ERROR: Invalid engine type!\n");
+		return 1;
+	}
+
+	printf("Enter manufacturing year: ");
+	scanf("%d", &year);
+	
+	if (year > CURRENT_YEAR || year <= 2001) {
+    printf("ERROR: Invalid manufacturing year!\n");
+    return 1;
+	}
+	
+//Here we calculate the final price of the car
+	price = BasePrice(vehicle);
+
+	price -= price * BrandDep(vehicle);
+	price -= price * EngineDepreciation(engine);
+	price -= price * YearDep(year);
+
+	printf("\nFinal price of the vehicle: %.2f EUR\n", price);
+
+	return 0;
+}
